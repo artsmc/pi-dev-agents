@@ -34,6 +34,7 @@ pi-dev-agents/
 │   ├── pm-db/         #   project-tracking hooks → ~/.pi/agent/projects.db
 │   └── graph/         #   on-graph-validate.py — task-graph lint (cycles, false edges, write collisions, waves)
 ├── bin/               # bash-quiet · run-quiet · pm-db-import · export-agents.py · doctor.sh
+├── extensions/        # sound-notify.ts — pi TUI extensions (auto-loaded from ~/.pi/agent/extensions/)
 ├── themes/            # claude-dark.json — Claude Code-styled pi TUI theme
 ├── cline-docs/        # Document Hub (systemArchitecture, keyPairResponsibility, glossary, techStack)
 └── memory-bank/       # Memory Bank (6-file persistent project memory)
@@ -234,7 +235,8 @@ pi has no Claude Code-style settings.json event hooks; what ports as automation 
 - **`hooks/graph/`** — `on-graph-validate.py`, the task-graph lint behind the `graph-orchestration` skill: cycles, false edges (declared dep, no data flow), missing edges (data flow, no dep = race), same-wave write collisions, waves + critical path. Same stdin/stdout JSON contract; `test_on_graph_validate.py` is its self-test (doctor.sh runs it).
 - **`lib/project_database.py`** — the ~71KB zero-dependency SQLite layer (PM-DB v2: 17 tables, WAL, planning split from execution). Copied unchanged from claude-dev-agents.
 - **`bin/`** — `bash-quiet` / `run-quiet` (locale-warning filters), `pm-db-import` (locale-safe import entrypoint), `export-agents.py` (persona export for pi-subagents).
-- **Planned:** pi TypeScript extensions for the remaining event-hook equivalents (Stop sound, shadow-snapshot). Claude Code hooks that were markdown workflow docs (quality-gate lifecycle) port inside their skills.
+- **`extensions/`** — pi TypeScript extensions, symlinked per-file into `~/.pi/agent/extensions/` (auto-loaded; hot-reload with `/reload`). `sound-notify.ts` is the Stop-hook sound equivalent: plays a notification sound on `agent_settled` (run finished, pi idle and waiting on you). WSL2 routes audio through Windows PowerShell; macOS `afplay`; Linux `paplay`; terminal bell as fallback. Silent in headless runs (`-p`/JSON — benchmarks stay quiet); disable with `PI_SOUND_NOTIFY=0`.
+- **Planned:** pi TypeScript extensions for the remaining event-hook equivalents (shadow-snapshot). Claude Code hooks that were markdown workflow docs (quality-gate lifecycle) port inside their skills.
 
 All Python is stdlib-only — no `pip install`, ever.
 

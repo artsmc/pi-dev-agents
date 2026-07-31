@@ -28,7 +28,7 @@ command -v python3 >/dev/null 2>&1 && ok "python3 $(python3 -V 2>&1 | cut -d' ' 
   || bad "python3 not found (hooks/benchmarks need it)"
 
 # 3. symlinks into $PI_DIR
-for target in skills/subagents skills/graph-orchestration skills/agents hooks lib bin models.json mcp.json; do
+for target in skills/subagents skills/graph-orchestration skills/agents hooks lib bin models.json mcp.json extensions/sound-notify.ts; do
   dst="$PI_DIR/$target"
   if [ -L "$dst" ] && [ -e "$dst" ]; then
     case "$(readlink -f "$dst")" in

@@ -51,6 +51,15 @@ link "$REPO_DIR/models.json" "$PI_DIR/models.json"
 # LiteLLM proxy, bridged through its single /mcp/ gateway endpoint.
 link "$REPO_DIR/mcp.json" "$PI_DIR/mcp.json"
 
+# Extensions: one symlink per file, so machine-local extensions (e.g. Orca's)
+# coexist. pi auto-loads ~/.pi/agent/extensions/*.ts.
+if compgen -G "$REPO_DIR/extensions/*.ts" > /dev/null; then
+  mkdir -p "$PI_DIR/extensions"
+  for ext in "$REPO_DIR"/extensions/*.ts; do
+    link "$ext" "$PI_DIR/extensions/$(basename "$ext")"
+  done
+fi
+
 # Themes: one symlink per theme file (select via /settings or settings.json).
 if compgen -G "$REPO_DIR/themes/*.json" > /dev/null; then
   mkdir -p "$PI_DIR/themes"
