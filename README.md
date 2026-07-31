@@ -16,6 +16,8 @@ The `claude-dev-agents` skill library rebuilt for the [pi](https://pi.dev) codin
 
 ## Layout
 
+pi's config root is `~/.pi` — the equivalent of Claude Code's `~/.claude` — with everything under `~/.pi/agent`: pi itself keeps `settings.json`, `auth.json`, `sessions/`, `extensions/`, and package caches there, and this repo symlinks its runtime pieces in alongside them (override the target with `PI_CONFIG_DIR`).
+
 ```
 pi-dev-agents/
 ├── AGENTS.md          # pi project context (≈ CLAUDE.md) — includes the model routing policy
@@ -28,8 +30,10 @@ pi-dev-agents/
 ├── skills/            # 40 SKILL.md skills (see inventory below)
 ├── agents/            # 19 agent personas + modules/ (15 loadable reference docs)
 ├── lib/               # project_database.py — zero-dep SQLite PM-DB layer
-├── hooks/             # pm-db/ explicit-call tracking hooks (Python, fail-open)
-├── bin/               # bash-quiet · run-quiet · pm-db-import · export-agents.py
+├── hooks/             # explicit-call stdin/stdout JSON utilities (Python, fail-open)
+│   ├── pm-db/         #   project-tracking hooks → ~/.pi/agent/projects.db
+│   └── graph/         #   on-graph-validate.py — task-graph lint (cycles, false edges, write collisions, waves)
+├── bin/               # bash-quiet · run-quiet · pm-db-import · export-agents.py · doctor.sh
 ├── themes/            # claude-dark.json — Claude Code-styled pi TUI theme
 ├── cline-docs/        # Document Hub (systemArchitecture, keyPairResponsibility, glossary, techStack)
 └── memory-bank/       # Memory Bank (6-file persistent project memory)
@@ -97,6 +101,14 @@ fi
 
 ### 3. Verify
 
+One command checks everything — pi binary (and the pnpm-alias trap), python3, every symlink, exported personas, the key, proxy reachability, live model aliases, and the hook self-tests:
+
+```bash
+./bin/doctor.sh
+```
+
+Fix any `FAIL` lines and re-run; `WARN` lines are advisory. Manual equivalents if you want them piecemeal:
+
 ```bash
 # Proxy reachable and aliases live:
 curl -s -H "Authorization: Bearer $LITELLM_API_KEY" \
@@ -150,15 +162,15 @@ One trade-off to know: pi talks to LiteLLM over the OpenAI-completions API, so A
 
 ---
 
-## Skills (40)
+## Skills (41)
 
 Skills load from `~/.pi/agent/skills/` and trigger via their always-in-context frontmatter descriptions — same trigger discipline as claude-dev-agents.
 
-### 🧠 Reasoning & metacognitive (8)
+### 🧠 Reasoning & metacognitive (9)
 
 Procedural-judgment skills encoding *how* to plan, debug, verify, delegate, and respond to steering — invoked by terse signals rather than a build command.
 
-`research-gated-build-plan` · `diagnose-from-raw-symptom` · `prove-it-live-before-done` · `fleet-dispatch-and-watch` · `steer-and-correct-the-agent` · `enumerated-menu-pick-and-sweep` · `reference-as-executable-spec` · `scope-question-and-delegate`
+`research-gated-build-plan` · `diagnose-from-raw-symptom` · `prove-it-live-before-done` · `fleet-dispatch-and-watch` · `steer-and-correct-the-agent` · `enumerated-menu-pick-and-sweep` · `reference-as-executable-spec` · `scope-question-and-delegate` · `graph-orchestration` (shape fan-out/fan-in/verification topology before dispatch; pairs with `subagents` + the `hooks/graph` lint)
 
 ### 🎯 Feature workflow & execution (6)
 
@@ -218,7 +230,8 @@ Claude Code's Opus/Sonnet routing maps to LiteLLM tiers here: deep-reasoning per
 
 pi has no Claude Code-style settings.json event hooks; what ports as automation vs. explicit-call:
 
-- **`hooks/pm-db/`** — explicit-call Python tracking hooks (fail-open: on error → stderr + exit 0), invoked by the execution skills to write records into the PM-DB. Currently: `on-agent-assign.py`; the rest of the suite ports with continued execution-skill usage.
+- **`hooks/pm-db/`** — explicit-call Python tracking hooks (fail-open: on error → stderr + exit 0), invoked by the execution skills to write records into the PM-DB (job/task/phase-run lifecycle, quality gates, code reviews, memory-bank sync — see `hooks/pm-db/README.md`).
+- **`hooks/graph/`** — `on-graph-validate.py`, the task-graph lint behind the `graph-orchestration` skill: cycles, false edges (declared dep, no data flow), missing edges (data flow, no dep = race), same-wave write collisions, waves + critical path. Same stdin/stdout JSON contract; `test_on_graph_validate.py` is its self-test (doctor.sh runs it).
 - **`lib/project_database.py`** — the ~71KB zero-dependency SQLite layer (PM-DB v2: 17 tables, WAL, planning split from execution). Copied unchanged from claude-dev-agents.
 - **`bin/`** — `bash-quiet` / `run-quiet` (locale-warning filters), `pm-db-import` (locale-safe import entrypoint), `export-agents.py` (persona export for pi-subagents).
 - **Planned:** pi TypeScript extensions for the remaining event-hook equivalents (Stop sound, shadow-snapshot). Claude Code hooks that were markdown workflow docs (quality-gate lifecycle) port inside their skills.
@@ -297,7 +310,7 @@ What the port demonstrated, by layer:
 
 | Metric | Count |
 |---|---|
-| Skills | **40** (`SKILL.md` per dir) |
+| Skills | **41** (`SKILL.md` per dir) |
 | Agent personas | **19** (+ 15 loadable modules) |
 | Model tiers | **5** (build / longcontext / general / recon / bulk) behind 7 models.json entries |
 | Providers behind one endpoint | **4** (Anthropic, Google, OpenAI-oss, NVIDIA) |
