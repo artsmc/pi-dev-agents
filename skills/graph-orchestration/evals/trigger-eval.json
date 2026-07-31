@@ -1,0 +1,90 @@
+[
+  {
+    "query": "can steps 2 and 3 run at the same time or does 3 actually need 2's output?",
+    "should_trigger": true
+  },
+  {
+    "query": "fan this out — one agent per route file, then verify each finding before it goes in the report",
+    "should_trigger": true
+  },
+  {
+    "query": "design the orchestration for a repo-wide audit: split the work, parallel workers, merge at the end",
+    "should_trigger": true
+  },
+  {
+    "query": "i want three skeptics trying to kill each finding before we trust it",
+    "should_trigger": true
+  },
+  {
+    "query": "we don't know how many bugs are in there — keep sweeping until nothing new turns up",
+    "should_trigger": true
+  },
+  {
+    "query": "i'm planning a fan-out: per-file workers feeding one merge node — which nodes deserve the expensive model and which can go cheap?",
+    "should_trigger": true
+  },
+  {
+    "query": "plan the execution waves for this task list based on which tasks actually feed each other",
+    "should_trigger": true
+  },
+  {
+    "query": "why is the fan-out so slow — everything seems to sit around waiting for the slowest worker",
+    "should_trigger": true
+  },
+  {
+    "query": "review this diff with parallel reviewers on correctness, security and perf, then have a judge merge their takes",
+    "should_trigger": true
+  },
+  {
+    "query": "two of my parallel agents keep overwriting each other's files — how should this be structured?",
+    "should_trigger": true
+  },
+  {
+    "query": "does this multi-step agent really need to be sequential? feels like half the steps could go at once",
+    "should_trigger": true
+  },
+  {
+    "query": "check my task plan for circular dependencies and false waits before we kick it off",
+    "should_trigger": true
+  },
+  {
+    "query": "spawn the debugger persona on this stack trace",
+    "should_trigger": false
+  },
+  {
+    "query": "kick those three jobs off on the mac-mini and check on them every 5 minutes",
+    "should_trigger": false
+  },
+  {
+    "query": "this is a big one — what do you need from me before you start?",
+    "should_trigger": false
+  },
+  {
+    "query": "create a Mastra workflow with createWorkflow and a dountil loop",
+    "should_trigger": false
+  },
+  {
+    "query": "add a node to the knowledge graph for the new billing service",
+    "should_trigger": false
+  },
+  {
+    "query": "draw the system architecture as a flowchart on my Miro board",
+    "should_trigger": false
+  },
+  {
+    "query": "rename usr to currentUser everywhere in this file",
+    "should_trigger": false
+  },
+  {
+    "query": "is the deploy actually live? verify it end to end before we call it done",
+    "should_trigger": false
+  },
+  {
+    "query": "plot request latency over time as a line graph",
+    "should_trigger": false
+  },
+  {
+    "query": "what's the current status of the project, show me progress",
+    "should_trigger": false
+  }
+]
