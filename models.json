@@ -1,0 +1,84 @@
+{
+  "$comment": "pi custom-model config — install.sh links this to ~/.pi/agent/models.json. Everything routes through the LiteLLM proxy (sandbox: litellm-sandbox.piee-dev.co — TEMP creds, swap baseUrl when the permanent proxy lands). Model ids match the proxy's live aliases (GET /v1/models, verified 2026-07-30). Requires LITELLM_API_KEY in the environment. Routing tiers are documented in AGENTS.md; switch with /model in-session or `pi --model <name>`.",
+  "providers": {
+    "litellm": {
+      "baseUrl": "https://litellm-sandbox.piee-dev.co/v1",
+      "api": "openai-completions",
+      "apiKey": "$LITELLM_API_KEY",
+      "models": [
+        {
+          "id": "claude-4.5-sonnet",
+          "name": "build tier — implementation, debugging, review",
+          "contextWindow": 200000,
+          "maxTokens": 32768,
+          "input": ["text", "image"]
+        },
+        {
+          "id": "claude-4.5-sonnet-thinking",
+          "name": "build tier (extended thinking) — hard debugging, architecture",
+          "contextWindow": 200000,
+          "maxTokens": 32768,
+          "reasoning": true,
+          "input": ["text", "image"]
+        },
+        {
+          "id": "gemini-2.5-flash-lite",
+          "name": "longcontext tier — big docs, whole-repo reads, log dumps",
+          "contextWindow": 1000000,
+          "maxTokens": 32768,
+          "input": ["text", "image"]
+        },
+        {
+          "id": "gpt-oss-120b",
+          "name": "general tier — chat, spec drafting, second-opinion review",
+          "contextWindow": 131072,
+          "maxTokens": 16384,
+          "input": ["text"]
+        },
+        {
+          "id": "nemotron-super-120b",
+          "name": "bulk tier — mechanical transforms across many files",
+          "contextWindow": 131072,
+          "maxTokens": 16384,
+          "input": ["text"]
+        },
+        {
+          "id": "nemotron-nano-30b",
+          "name": "recon tier — triage, summarization, search-and-report",
+          "contextWindow": 131072,
+          "maxTokens": 16384,
+          "input": ["text"]
+        },
+        {
+          "id": "claude-3-haiku",
+          "name": "recon tier (alt) — fastest cheap Claude for quick lookups",
+          "contextWindow": 200000,
+          "maxTokens": 4096,
+          "input": ["text", "image"]
+        }
+      ]
+    },
+    "litellm-headroom": {
+      "$comment": "Same LiteLLM sandbox, routed through a local headroom optimization proxy (context compression). Start it with: OPENAI_API_KEY=$LITELLM_API_KEY OPENAI_TARGET_API_URL=https://litellm-sandbox.piee-dev.co headroom proxy --port 8787. Measure savings with: headroom perf.",
+      "baseUrl": "http://127.0.0.1:8787/v1",
+      "api": "openai-completions",
+      "apiKey": "$LITELLM_API_KEY",
+      "models": [
+        {
+          "id": "claude-4.5-sonnet",
+          "name": "build tier via headroom — compressed context",
+          "contextWindow": 200000,
+          "maxTokens": 32768,
+          "input": ["text", "image"]
+        },
+        {
+          "id": "nemotron-nano-30b",
+          "name": "recon tier via headroom — compressed context",
+          "contextWindow": 131072,
+          "maxTokens": 16384,
+          "input": ["text"]
+        }
+      ]
+    }
+  }
+}

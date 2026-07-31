@@ -1,0 +1,7 @@
+*.bak.*
+.env
+node_modules/
+__pycache__/
+logs/
+*.db
+.pi/
