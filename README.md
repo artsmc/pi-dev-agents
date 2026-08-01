@@ -1,6 +1,6 @@
 # pi-dev-agents — pi Development Environment
 
-**Status:** library port complete (repo-side) — sibling of [`claude-dev-agents`](https://gitlab-ent.esmc-host.com/aiswf/claude-dev-agents)
+**Status:** library port complete (repo-side) — sibling of `claude-dev-agents`
 **Last Updated:** 2026-07-30
 **Architecture:** Portable Agent Skills, agent personas, PM-DB tracking, and multi-provider model routing through the internal LiteLLM proxy (Anthropic · OpenAI · Gemini · Nemotron)
 
@@ -63,7 +63,7 @@ pi-dev-agents/
 ### 1. Clone to a stable location and symlink
 
 ```bash
-git clone <this repo on gitlab-ent.esmc-host.com> ~/dev/pi-dev-agents
+git clone https://github.com/artsmc/pi-dev-agents.git ~/dev/pi-dev-agents
 cd ~/dev/pi-dev-agents && ./install.sh
 ```
 
@@ -78,10 +78,10 @@ cd ~/dev/pi-dev-agents && ./install.sh
 
 Because these are symlinks to the live checkout, a `git pull` updates everything in place; re-run `install.sh` only when skills/personas are added or personas are edited.
 
-Alternative, per-machine via the skills CLI (works from internal GitLab over SSH; also installable into Claude Code with `-a claude-code`):
+Alternative, per-machine via the skills CLI (also installable into Claude Code with `-a claude-code`):
 
 ```bash
-npx skills add git@gitlab-ent.esmc-host.com:<group>/pi-dev-agents.git
+npx skills add https://github.com/artsmc/pi-dev-agents.git
 ```
 
 ### 2. Set the proxy key
@@ -321,4 +321,4 @@ What the port demonstrated, by layer:
 
 ---
 
-**Sibling repo:** `claude-dev-agents` (stays as-is for Claude Code) · **Registry:** internal GitLab (`gitlab-ent.esmc-host.com`), never published publicly
+**Sibling repo:** `claude-dev-agents` (stays as-is for Claude Code)

@@ -11,7 +11,7 @@
   {"query": "run a security review of the pending changes on this branch", "should_trigger": false},
   {"query": "review the auth PR for RBAC issues before we merge it", "should_trigger": false},
   {"query": "dispatch a security-auditor agent to review the fail-closed contract-scoping logic on feat/PIEESQ-3980", "should_trigger": false},
-  {"query": "https://gitlab-ent.esmc-host.com/albert/deepaccess2/-/merge_requests/870/reports/security-scan what got missed?", "should_trigger": false},
+  {"query": "https://gitlab.example.com/acme/webapp/-/merge_requests/870/reports/security-scan what got missed?", "should_trigger": false},
   {"query": "do we need to update anything in AWS policy or is everything covered in terraform, we good on secret manager values?", "should_trigger": false},
   {"query": "assess the architecture quality — coupling, circular deps, give me a score", "should_trigger": false},
   {"query": "sonarqube quality gate is failing on !897, whats the story with the gate", "should_trigger": false},
