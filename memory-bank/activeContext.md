@@ -8,7 +8,7 @@ Mass port is complete repo-side (2026-07-30): 40 skills, 19 agent personas (+15 
 - **Mass port from claude-dev-agents**: `skills/` grew from 2 to 40 (mastra-* suite ×13, memory-bank-*, document-hub-*, spec-plan/spec-review, start-phase-plan/execute, pm-db, feature-new, benchmark, skill-creator, subagents, diagnose-from-raw-symptom, steer/scope/menu behavior skills, quality-assess skills, and more)
 - **Agent personas ported**: `agents/` with 19 personas (team-lead, spec-writer, security-auditor, mastra-*, nextjs-*, etc.) + `agents/modules/` reference docs; discovered by pi via a single `agents` symlink into `~/.pi/agent/skills/`
 - **PM-DB tooling copied**: `lib/project_database.py`, `bin/` (bash-quiet, run-quiet, export-agents.py, pm-db-import), `hooks/pm-db/on-agent-assign.py` (Python hook — TS extension route still open)
-- **`mcp.json` added**: litellm-gateway server (`https://litellm-sandbox.piee-dev.co/mcp/`, bearer auth via `$LITELLM_API_KEY`, lazy lifecycle)
+- **`mcp.json` added**: litellm-gateway server (`https://your-litellm-host.example/mcp/`, bearer auth via `$LITELLM_API_KEY`, lazy lifecycle)
 - **install.sh expanded**: now links skills/*, agents/, models.json, lib/, hooks/, bin/
 - `themes/claude-dark.json` and `cline-docs/` document hub added
 - Earlier same day: scaffold proven end-to-end (pi → LiteLLM sandbox → all four providers), key rotated to `sk-` temp key, MCP gateway handshake verified (zero tools registered)

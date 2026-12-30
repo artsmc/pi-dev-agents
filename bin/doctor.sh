@@ -60,8 +60,8 @@ fi
 
 # 6. proxy reachable + aliases live (needs the key)
 if [ -n "${LITELLM_API_KEY:-}" ]; then
-  base=$(python3 -c "import json;print(json.load(open('$REPO_DIR/models.json'))['providers'][0]['baseUrl'])" 2>/dev/null)
-  base="${base:-https://litellm-sandbox.piee-dev.co}"
+  base=$(python3 -c "import json;print(json.load(open('$REPO_DIR/models.json'))['providers']['litellm']['baseUrl'].removesuffix('/v1'))" 2>/dev/null)
+  base="${base:-https://your-litellm-host.example}"
   models=$(curl -sS -m 10 -H "Authorization: Bearer $LITELLM_API_KEY" "$base/v1/models" 2>/dev/null \
            | python3 -c "import json,sys; print(' '.join(m['id'] for m in json.load(sys.stdin)['data']))" 2>/dev/null)
   if [ -n "$models" ]; then

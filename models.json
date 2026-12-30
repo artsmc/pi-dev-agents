@@ -1,8 +1,8 @@
 {
-  "$comment": "pi custom-model config — install.sh links this to ~/.pi/agent/models.json. Everything routes through the LiteLLM proxy (sandbox: litellm-sandbox.piee-dev.co — TEMP creds, swap baseUrl when the permanent proxy lands). Model ids match the proxy's live aliases (GET /v1/models, verified 2026-07-30). Requires LITELLM_API_KEY in the environment. Routing tiers are documented in AGENTS.md; switch with /model in-session or `pi --model <name>`.",
+  "$comment": "pi custom-model config — install.sh links this to ~/.pi/agent/models.json. Everything routes through the LiteLLM proxy (sandbox: your-litellm-host.example — TEMP creds, swap baseUrl when the permanent proxy lands). Model ids match the proxy's live aliases (GET /v1/models, verified 2026-07-30). Requires LITELLM_API_KEY in the environment. Routing tiers are documented in AGENTS.md; switch with /model in-session or `pi --model <name>`.",
   "providers": {
     "litellm": {
-      "baseUrl": "https://litellm-sandbox.piee-dev.co/v1",
+      "baseUrl": "https://your-litellm-host.example/v1",
       "api": "openai-completions",
       "apiKey": "$LITELLM_API_KEY",
       "models": [
@@ -59,7 +59,7 @@
       ]
     },
     "litellm-headroom": {
-      "$comment": "Same LiteLLM sandbox, routed through a local headroom optimization proxy (context compression). Start it with: OPENAI_API_KEY=$LITELLM_API_KEY OPENAI_TARGET_API_URL=https://litellm-sandbox.piee-dev.co headroom proxy --port 8787. Measure savings with: headroom perf.",
+      "$comment": "Same LiteLLM sandbox, routed through a local headroom optimization proxy (context compression). Start it with: OPENAI_API_KEY=$LITELLM_API_KEY OPENAI_TARGET_API_URL=https://your-litellm-host.example headroom proxy --port 8787. Measure savings with: headroom perf.",
       "baseUrl": "http://127.0.0.1:8787/v1",
       "api": "openai-completions",
       "apiKey": "$LITELLM_API_KEY",

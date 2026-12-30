@@ -15,5 +15,5 @@
   {"query": "whats the project status, hows the feature work tracking?", "should_trigger": false},
   {"query": "review the FRD.md in job-queue/feature-auth/docs and tell me whats missing or contradictory", "should_trigger": false},
   {"query": "assess how healthy the codebase architecture is, give me a score", "should_trigger": false},
-  {"query": "can we index docs in deepaccess2 and run a test query against one of them?", "should_trigger": false}
+  {"query": "can we index docs in webapp and run a test query against one of them?", "should_trigger": false}
 ]

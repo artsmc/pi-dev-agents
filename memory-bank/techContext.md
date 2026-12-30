@@ -3,7 +3,7 @@ Last Updated: 2026-07-30
 
 ## Technology Stack
 - **pi coding agent** — `@earendil-works/pi-coding-agent` (npm, global install). Minimal harness: read/bash/edit/write tools, Agent Skills, prompt templates, TypeScript extensions, session branching. Deliberately no built-in MCP client and no subagent tool.
-- **LiteLLM proxy** — the single model gateway. Sandbox: `https://litellm-sandbox.piee-dev.co` (TEMP — permanent proxy TBD). OpenAI-compatible `/v1`, MCP gateway at `/mcp/`, virtual-key auth.
+- **LiteLLM proxy** — the single model gateway. Sandbox: `https://your-litellm-host.example` (TEMP — permanent proxy TBD). OpenAI-compatible `/v1`, MCP gateway at `/mcp/`, virtual-key auth.
 - **Agent Skills (SKILL.md)** — portable skill format shared with Claude Code; installable via `npx skills add <git-url>` (vercel-labs/skills CLI, works with internal GitLab over SSH).
 - **bash + Python stdlib** — helper scripts stay zero-dependency (inherited convention from claude-dev-agents).
 - **mcp.json** — declares the litellm-gateway MCP server (`/mcp/` on the sandbox proxy, bearer auth from `$LITELLM_API_KEY`, lazy lifecycle); no tools registered on the gateway yet.

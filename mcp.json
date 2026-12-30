@@ -2,7 +2,7 @@
   "imports": ["claude-code"],
   "mcpServers": {
     "litellm-gateway": {
-      "url": "https://litellm-sandbox.piee-dev.co/mcp/",
+      "url": "https://your-litellm-host.example/mcp/",
       "auth": "bearer",
       "bearerTokenEnv": "LITELLM_API_KEY",
       "lifecycle": "lazy"

@@ -113,7 +113,7 @@ Fix any `FAIL` lines and re-run; `WARN` lines are advisory. Manual equivalents i
 ```bash
 # Proxy reachable and aliases live:
 curl -s -H "Authorization: Bearer $LITELLM_API_KEY" \
-  https://litellm-sandbox.piee-dev.co/v1/models | jq -r '.data[].id'
+  https://your-litellm-host.example/v1/models | jq -r '.data[].id'
 
 # pi sees the custom models (or launch pi and run /model):
 pi --list-models
@@ -121,7 +121,7 @@ pi --list-models
 
 You should see the tiers from `models.json`: `claude-4.5-sonnet[-thinking]`, `gemini-2.5-flash-lite`, `gpt-oss-120b`, `nemotron-super-120b`, `nemotron-nano-30b`, `claude-3-haiku`.
 
-`models.json` currently points at the **sandbox proxy** (`litellm-sandbox.piee-dev.co`) with aliases verified live against `GET /v1/models` on 2026-07-30. When the permanent proxy lands: update `baseUrl`, re-check the alias list with the `curl` above, and adjust `contextWindow`/`maxTokens` if the underlying models change.
+`models.json` and `mcp.json` ship with a placeholder address (`https://your-litellm-host.example`). Replace it in both files with your own LiteLLM proxy, re-check the alias list with the `curl` above, and adjust `contextWindow`/`maxTokens` if your underlying models differ.
 
 Provider keys, fallbacks, spend caps, and retries live in the LiteLLM proxy config — not in this repo.
 

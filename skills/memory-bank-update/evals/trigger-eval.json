@@ -14,7 +14,7 @@
   {"query": "mark task 3.2 complete in pm-db and close out the run", "should_trigger": false},
   {"query": "is the memory bank stale? just check, dont change anything yet", "should_trigger": false},
   {"query": "sync the documentation hub with the recent code changes", "should_trigger": false},
-  {"query": "move PIEESQ-300 to Done and add a comment that the fix shipped", "should_trigger": false},
+  {"query": "move PROJ-300 to Done and add a comment that the fix shipped", "should_trigger": false},
   {"query": "resume the auth feature and finish the remaining tasks in task-list.md", "should_trigger": false},
   {"query": "remember going forward that I want conventional commit messages", "should_trigger": false}
 ]

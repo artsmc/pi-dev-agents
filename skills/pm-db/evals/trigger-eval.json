@@ -13,7 +13,7 @@
   {"query": "spec out the notification preferences feature for apps/web before anyone writes code", "should_trigger": false},
   {"query": "build this feature end to end, from planning through execution", "should_trigger": false},
   {"query": "where did I leave off? catch me up on what I was working on", "should_trigger": false},
-  {"query": "whats the status of AISWF-123?", "should_trigger": false},
+  {"query": "whats the status of PROJ-123?", "should_trigger": false},
   {"query": "whats the status of the pipeline on the gitlab MR I pushed this morning", "should_trigger": false},
   {"query": "build me an admin dashboard to display the sales metrics", "should_trigger": false},
   {"query": "import this CSV of users into the postgres database", "should_trigger": false}
